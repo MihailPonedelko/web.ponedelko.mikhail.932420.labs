@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Список фильмов с фильтрацией по рейтингу">
+    <title>Фильмы — лабораторная 6</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icons/icon192.png">
+    <meta name="theme-color" content="#123d66">
+    <script src="/movies.js" defer></script>
+    <script src="/pwa.js" defer></script>
+</head>
+<body>
+    <header>
+        <p>Лабораторная работа №6 · Вариант 15</p>
+        <h1>Список фильмов</h1>
+        <nav aria-label="Основная навигация">
+            <ul>
+                <li><a href="/" aria-current="page">Главная</a></li>
+                <li><a href="/about">О себе</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Фильмы с рейтингом</h2>
+            <p>Фильмы расположены по убыванию рейтинга. Оставьте поле пустым, чтобы показать все.</p>
+            <form id="movie-filter" class="controls">
+                <div>
+                    <label for="min-rating">Минимальный рейтинг</label>
+                    <input id="min-rating" type="number" min="0" max="10" step="any" placeholder="От 0 до 10">
+                </div>
+                <button type="submit">Показать фильмы</button>
+            </form>
+            <p id="movie-message" class="status-message" role="status"></p>
+            <ul id="movie-list"></ul>
+            <p id="server-status" role="status"></p>
+        </section>
+        <section>
+            <h2>Приложение</h2>
+            <p id="pwa-message" role="status">Подготовка офлайн-режима...</p>
+            <button id="install-app" type="button" hidden>Установить приложение</button>
+        </section>
+    </main>
+    <footer><p>© 2026 Михаил Понеделко · Группа 932420</p></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+:root {
+    --main-color: #dff3ff;
+    --accent-color: #123d66;
+    --main-font: Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 20px;
+    background-color: var(--main-color);
+    color: #132f47;
+    font-family: var(--main-font);
+    font-size: 16px;
+}
+header, footer {
+    padding: 20px;
+    background-color: var(--accent-color);
+    color: white;
+    text-align: center;
+}
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+nav a, nav a:visited { display: block; padding: 6px 10px; color: white; }
+nav a:hover, nav a:focus { background-color: #1d5685; }
+main {
+    max-width: 900px;
+    margin: 20px auto 0;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid var(--accent-color);
+}
+main h2 { color: var(--accent-color); text-shadow: 1px 1px 2px #9bc8e6; }
+section { margin-bottom: 30px; }
+section:last-child { margin-bottom: 0; }
+form { margin-top: 20px; }
+label { display: block; margin: 10px 0 5px; font-weight: bold; }
+input {
+    display: block;
+    width: 100%;
+    padding: 7px;
+    border: 1px solid var(--accent-color);
+    font: inherit;
+}
+input::placeholder { color: #555; opacity: 1; }
+input:focus, button:focus { outline: 3px solid #287eb3; }
+button {
+    display: block;
+    margin-top: 10px;
+    padding: 8px;
+    background-color: var(--accent-color);
+    color: white;
+    border: 1px solid #0b2942;
+    cursor: pointer;
+    font-family: var(--main-font);
+}
+button:hover { background-color: #1d5685; }
+button:active { background-color: #0b2942; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.controls > div { max-width: 100%; }
+.status-message:empty { display: none; }
+.status-message.error { color: #a12020; }
+#movie-list { padding-left: 24px; }
+#movie-list li { margin: 10px 0; overflow-wrap: anywhere; }
+footer { margin-top: 20px; padding: 15px; }
+[hidden] { display: none !important; }
+@media (max-width: 599px) {
+    body { margin: 10px; }
+    main { padding: 15px; }
+}
