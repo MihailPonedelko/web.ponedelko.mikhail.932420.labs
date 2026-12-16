@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#24483b">
+    <title>Три стола — журнал администратора</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+        <h1>Три стола</h1>
+        <p>Журнал администратора зала</p>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="booking-layout">
+        <section id="hall" class="card" aria-labelledby="hall-title">
+            <div class="section-head">
+                <h2 id="hall-title">План зала</h2>
+                <span id="occupancy" role="status"></span>
+            </div>
+            <div class="fields slot">
+                <label>Дата визита<input id="day" type="date" form="booking" required></label>
+                <label>С (Томск)<select id="hour" form="booking" required></select></label>
+                <label>До (Томск)<select id="end-hour" form="booking" required></select></label>
+            </div>
+            <div class="floor" role="group" aria-label="План ресторана, вид сверху">
+                <div class="room">
+                    <span class="window">Окно</span>
+                    <span class="bar">Бар</span>
+                    <span class="door">Вход ↑</span>
+                    <button type="button" class="floor-table" id="table-1" disabled>
+                        <b>01</b><span class="table-state">—</span><span class="tip" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="floor-table" id="table-2" disabled>
+                        <b>02</b><span class="table-state">—</span><span class="tip" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="floor-table" id="table-3" disabled>
+                        <b>03</b><span class="table-state">—</span><span class="tip" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <ul class="legend" aria-label="Обозначения на плане">
+                <li class="free">Свободен</li>
+                <li class="pending">Ожидает подтверждения</li>
+                <li class="confirmed">Забронирован</li>
+                <li class="partial">Занят частично</li>
+            </ul>
+            <p id="table-details" class="hint" role="status" tabindex="-1">Нажмите на столик, чтобы посмотреть детали и выбрать место.</p>
+            <div id="alternatives" class="actions" role="group" aria-label="Свободные варианты"></div>
+        </section>
+
+        <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title">Новая бронь</h2>
+            <p id="form-slot" class="slot-summary"></p>
+            <form id="booking">
+                <label>Имя гостя<input id="guest" required maxlength="80" autocomplete="name" placeholder="Например, Анна" pattern=".*\S.*"></label>
+                <div class="fields">
+                    <label>Гостей<input id="party" type="number" required min="1" max="6" value="2"></label>
+                    <label>Столик<select id="table-number" required></select></label>
+                </div>
+                <div class="form-actions">
+                    <button id="save" type="submit" disabled>Добавить бронь</button>
+                    <button type="button" class="secondary" id="stop-edit" hidden>Отменить правки</button>
+                </div>
+            </form>
+            <p id="message" class="notice" role="status"></p>
+        </section>
+    </div>
+
+    <section id="bookings" class="card" aria-labelledby="list-title">
+        <div class="section-head">
+            <h2 id="list-title">Бронирования</h2>
+            <span id="list-count"></span>
+        </div>
+        <div class="filters">
+            <label>Фильтр по дате<input id="filter-date" type="date"></label>
+            <label>Фильтр по статусу<select id="filter-status"><option value="">Все статусы</option></select></label>
+            <button type="button" class="secondary" id="clear">Сбросить фильтры</button>
+        </div>
+        <p id="list-notice" class="notice" role="status"></p>
+        <p id="list-message" class="hint" role="status"></p>
+        <ul id="list"></ul>
+    </section>
+</main>
+
+<template id="row">
+    <li>
+        <div class="row-info">
+            <strong></strong><span class="badge"></span>
+            <p></p>
+        </div>
+        <div class="actions"></div>
+    </li>
+</template>
+
+<dialog id="confirmation" aria-labelledby="dialog-title" aria-describedby="summary">
+    <h2 id="dialog-title">Добавить бронь?</h2>
+    <p id="summary"></p>
+    <p id="dialog-error" role="alert"></p>
+    <div class="actions">
+        <button id="back" class="secondary" autofocus>Назад</button>
+        <button id="confirm">Сохранить</button>
+    </div>
+</dialog>
+</body>
+</html>

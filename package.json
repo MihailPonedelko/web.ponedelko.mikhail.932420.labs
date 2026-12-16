@@ -1,16 +1,8 @@
 {
-    "name": "web-lab07-variant15",
-    "version": "1.0.0",
+    "name": "web-lab08-variant15",
+    "version": "0.2.0",
     "private": true,
-    "description": "Лабораторная 7. Понеделко Михаил, группа 932420, вариант 15.",
-    "main": "server.js",
-    "scripts": {
-        "start": "node server.js"
-    },
-    "engines": {
-        "node": ">=24 <25"
-    },
-    "dependencies": {
-        "express": "^5.1.0"
-    }
+    "scripts": { "start": "node server.js" },
+    "engines": { "node": ">=24 <25" },
+    "dependencies": { "express": "^5.1.0" }
 }
